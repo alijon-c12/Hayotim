@@ -1,0 +1,401 @@
+/* ==========================================================================
+   Pushti yurakchali fon, animatsiyali kirish, katta maktub va qizil yurak
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  background: radial-gradient(circle at 18% 12%, #ffd1e2 0%, transparent 45%),
+    radial-gradient(circle at 85% 86%, #ffc1d7 0%, transparent 48%),
+    linear-gradient(155deg, #fff0f5 0%, #ffd9e7 50%, #ffe6ef 100%);
+  background-attachment: fixed;
+  color: #4a152b;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1.25rem 3rem;
+  overflow-x: hidden;
+}
+
+.page.is-intro {
+  padding: 2rem 1.25rem;
+}
+
+/* ==========================================================================
+   Orqa fondagi pushti yurakchalar va portlash effekti
+   ========================================================================== */
+
+.hearts-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bg-heart {
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
+  animation: gentle-float ease-in-out infinite;
+  filter: drop-shadow(0 4px 12px rgba(225, 29, 72, 0.16));
+}
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(1);
+  }
+  50% {
+    transform: translate(-50%, calc(-50% - 14px)) rotate(calc(var(--rot, 0deg) + 7deg)) scale(1.08);
+  }
+}
+
+.burst-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.yt-hidden-player {
+  position: fixed;
+  width: 2px;
+  height: 2px;
+  opacity: 0.001;
+  pointer-events: none;
+  left: 0;
+  bottom: 0;
+  overflow: hidden;
+  z-index: -1;
+}
+
+/* ==========================================================================
+   Kirish ekrani — "Salom qadrligim, maktubni ochishga tayyormisiz?"
+   ========================================================================== */
+
+.intro-card {
+  position: relative;
+  z-index: 2;
+  width: min(620px, 100%);
+  padding: clamp(2.4rem, 7vw, 3.8rem) clamp(1.5rem, 6vw, 3.2rem);
+  border-radius: 34px;
+  background: rgba(255, 252, 253, 0.84);
+  backdrop-filter: blur(14px);
+  border: 2px solid rgba(255, 163, 190, 0.7);
+  box-shadow: 0 28px 72px rgba(190, 48, 96, 0.2), 0 6px 24px rgba(255, 143, 177, 0.28);
+  text-align: center;
+  animation: card-pop 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes card-pop {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.intro-heart-badge {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 1.35rem;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ff477e, #e11d48);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 28px rgba(225, 29, 72, 0.36), 0 0 0 8px rgba(255, 143, 177, 0.24);
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+.intro-heart-badge svg {
+  width: 34px;
+  height: 34px;
+}
+
+.intro-greeting {
+  margin: 0 0 0.55rem;
+  font-family: 'Great Vibes', 'Cormorant Garamond', cursive;
+  font-size: clamp(2.8rem, 10vw, 4.6rem);
+  font-weight: 400;
+  line-height: 1.08;
+  color: #c81e51;
+}
+
+.intro-question {
+  margin: 0 0 2.2rem;
+  font-size: clamp(1.35rem, 4.6vw, 2rem);
+  font-weight: 600;
+  line-height: 1.35;
+  color: #5c1a34;
+}
+
+.open-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-width: min(280px, 100%);
+  padding: 1.05rem 2.2rem;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff3b6b 0%, #d11543 100%);
+  color: #ffffff;
+  font-size: clamp(1rem, 3.2vw, 1.12rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 14px 32px rgba(209, 21, 67, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  animation: btn-breathe 2.4s ease-in-out infinite;
+}
+
+.open-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 18px 38px rgba(209, 21, 67, 0.48);
+}
+
+.open-btn:active {
+  transform: scale(0.98);
+}
+
+@keyframes btn-breathe {
+  0%, 100% {
+    box-shadow: 0 14px 32px rgba(209, 21, 67, 0.36), 0 0 0 0 rgba(255, 59, 107, 0.32);
+  }
+  50% {
+    box-shadow: 0 16px 36px rgba(209, 21, 67, 0.46), 0 0 0 10px rgba(255, 59, 107, 0);
+  }
+}
+
+.open-btn-shimmer {
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  animation: shimmer 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes shimmer {
+  0% { left: -60%; }
+  45%, 100% { left: 130%; }
+}
+
+.open-btn-heart {
+  display: inline-block;
+  animation: mini-beat 1.2s ease-in-out infinite;
+}
+
+@keyframes mini-beat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+
+/* ==========================================================================
+   Maktub kartochkasi (ketma-ket animatsiya bilan)
+   ========================================================================== */
+
+.letter-card {
+  position: relative;
+  z-index: 2;
+  width: min(860px, 100%);
+  padding: clamp(2rem, 6vw, 4.2rem) clamp(1.35rem, 6vw, 4rem) clamp(2.2rem, 5vw, 3.6rem);
+  border-radius: 34px;
+  background: rgba(255, 252, 253, 0.88);
+  backdrop-filter: blur(14px);
+  border: 2px solid rgba(255, 163, 190, 0.72);
+  box-shadow: 0 28px 74px rgba(190, 48, 96, 0.2), 0 6px 24px rgba(255, 143, 177, 0.26);
+  text-align: center;
+  animation: letter-enter 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes letter-enter {
+  from {
+    opacity: 0;
+    transform: translateY(34px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.reveal-item {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: item-reveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.delay-1 { animation-delay: 0.12s; }
+.delay-2 { animation-delay: 0.32s; }
+.delay-3 { animation-delay: 0.55s; }
+.delay-4 { animation-delay: 0.78s; }
+.delay-5 { animation-delay: 1.02s; }
+.delay-6 { animation-delay: 1.24s; }
+
+@keyframes item-reveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.letter-title {
+  margin: 0 0 1.6rem;
+  font-family: 'Great Vibes', 'Cormorant Garamond', cursive;
+  font-size: clamp(2.8rem, 9.5vw, 5.2rem);
+  font-weight: 400;
+  line-height: 1.08;
+  color: #c81e51;
+  text-shadow: 0 4px 18px rgba(225, 29, 72, 0.16);
+}
+
+.letter-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.letter-text p {
+  margin: 0;
+  font-size: clamp(1.28rem, 4.1vw, 2.15rem);
+  font-weight: 600;
+  line-height: 1.48;
+  color: #4a152b;
+}
+
+.letter-final {
+  margin: 1.9rem 0 1rem;
+  font-family: 'Great Vibes', 'Cormorant Garamond', cursive;
+  font-size: clamp(2.6rem, 9vw, 4.8rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: #d11543;
+  text-shadow: 0 6px 24px rgba(209, 21, 67, 0.22);
+}
+
+/* ==========================================================================
+   Eng tagidagi katta qizil yurak
+   ========================================================================== */
+
+.big-heart-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.65rem;
+}
+
+.big-heart-glow {
+  position: absolute;
+  width: clamp(140px, 34vw, 230px);
+  height: clamp(140px, 34vw, 230px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 45, 85, 0.44) 0%, rgba(255, 110, 145, 0.2) 48%, transparent 72%);
+  filter: blur(18px);
+  animation: glow-pulse 1.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.big-heart {
+  position: relative;
+  width: clamp(128px, 30vw, 200px);
+  height: clamp(128px, 30vw, 200px);
+  filter: drop-shadow(0 16px 32px rgba(190, 18, 60, 0.44));
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.1); }
+  28% { transform: scale(1.02); }
+  42% { transform: scale(1.14); }
+  60% { transform: scale(1); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.72; transform: scale(0.95); }
+  42% { opacity: 1; transform: scale(1.16); }
+}
+
+/* ==========================================================================
+   Mobil telefonlarga maxsus moslashuv
+   ========================================================================== */
+
+@media (max-width: 520px) {
+  .page {
+    padding: 1.5rem 0.85rem 2.2rem;
+    align-items: flex-start;
+  }
+
+  .page.is-intro {
+    align-items: center;
+    padding: 1.5rem 0.9rem;
+  }
+
+  .intro-card {
+    border-radius: 26px;
+    padding: 2.1rem 1.25rem 2.25rem;
+  }
+
+  .letter-card {
+    border-radius: 26px;
+    padding: 1.85rem 1.15rem 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-heart,
+  .big-heart,
+  .big-heart-glow,
+  .intro-heart-badge,
+  .open-btn,
+  .open-btn-shimmer,
+  .open-btn-heart,
+  .letter-card,
+  .intro-card {
+    animation: none !important;
+  }
+
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
